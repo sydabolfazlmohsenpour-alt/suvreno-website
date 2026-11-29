@@ -29,7 +29,445 @@
 
 <script>document.documentElement.className = "js";</script>
 <link rel="preload" href="Vazirmatn_1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style_1.css?v=2">
+<style>
+/* Suvreno — سایت معرفی (نسخه‌ی سه‌بعدی) | style_1.css
+   تم تیره‌ی اختصاصی؛ فونت داخلی (بدون وابستگی به سایت خارجی). */
+@font-face{
+  font-family:"VazirmatnS";
+  src:url("Vazirmatn_1.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --bg:#060a14;
+  --ink:#eaf0ff;
+  --dim:#aab6dd;
+  --mute:#7f8bb5;
+  --line:rgba(130,150,255,.18);
+  --card:rgba(16,22,48,.82);
+  --blue:#38a8ff;
+  --violet:#7b5cff;
+  --pink:#ff4fa3;
+  --grad:linear-gradient(120deg,#38a8ff,#7b5cff 55%,#ff4fa3);
+  --depth:900px;
+  --nav-h:64px;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"VazirmatnS","Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif;
+  line-height:1.9;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid #8fb4ff;outline-offset:3px;border-radius:8px}
+
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.xl{width:42px;height:42px;color:#8fb4ff}
+
+.skip{position:fixed;top:-60px;inset-inline-start:12px;z-index:100;background:#fff;color:#000;padding:8px 14px;border-radius:10px}
+.skip:focus{top:10px}
+
+/* ---------- پس‌زمینه ---------- */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.9;will-change:transform}
+.aurora i:nth-child(1){top:-30vmax;inset-inline-start:-20vmax;background:radial-gradient(circle,rgba(56,168,255,.20),transparent 62%);animation:drift1 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){bottom:-34vmax;inset-inline-end:-24vmax;background:radial-gradient(circle,rgba(123,92,255,.26),transparent 62%);animation:drift2 32s ease-in-out infinite alternate}
+.aurora i:nth-child(3){top:30vh;inset-inline-start:30vw;width:46vmax;height:46vmax;background:radial-gradient(circle,rgba(255,79,163,.12),transparent 64%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate3d(8vw,6vh,0) scale(1.12)}}
+@keyframes drift2{to{transform:translate3d(-8vw,-7vh,0) scale(1.1)}}
+
+/* ---------- دکمه‌ها ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:10px 24px;border-radius:15px;
+  font-weight:700;font-size:1rem;white-space:nowrap;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;
+}
+.btn .ic{width:1.2em;height:1.2em}
+.btn-glow{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(123,92,255,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(123,92,255,.58),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-ghost{border:1px solid rgba(160,175,255,.34);background:rgba(255,255,255,.04);color:var(--ink)}
+.btn-ghost:hover{border-color:rgba(190,205,255,.7);background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-sm{min-height:40px;padding:6px 18px;font-size:.92rem;border-radius:12px}
+.icon-btn{width:44px;height:44px;border-radius:14px;display:inline-grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.icon-btn .ic{width:22px;height:22px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
+  background:rgba(123,92,255,.14);border:1px solid rgba(143,130,255,.35);
+  color:#c9d4ff;font-size:.86rem;font-weight:600;
+}
+.chip .ic{width:16px;height:16px}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:#46e6a8;box-shadow:0 0 0 0 rgba(70,230,168,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(70,230,168,0)}100%{box-shadow:0 0 0 0 rgba(70,230,168,0)}}
+.grad{background:linear-gradient(120deg,#58b6ff,#9a7dff 50%,#ff6bb5);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* ---------- نوار بالا ---------- */
+.nav{
+  position:fixed;top:0;inset-inline:0;z-index:50;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 max(16px,calc((100vw - 1180px)/2));
+  transition:background .3s,border-color .3s;border-bottom:1px solid transparent;
+}
+.nav.solid{background:rgba(6,10,20,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.18rem;letter-spacing:.2px}
+.brand img{border-radius:11px;box-shadow:0 0 18px rgba(123,92,255,.55)}
+.nav-links{display:none;gap:4px}
+.nav-links a{padding:7px 13px;border-radius:11px;color:var(--dim);font-size:.95rem;font-weight:500;transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:inline-grid}
+
+/* ---------- منوی کناری ---------- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(3,5,14,.62);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;top:0;bottom:0;right:0;z-index:61;width:min(84vw,340px);
+  display:flex;flex-direction:column;gap:18px;padding:18px 18px calc(22px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#10163a,#070b1d);
+  border-inline-start:1px solid var(--line);border-radius:26px 0 0 26px;
+  box-shadow:-20px 0 60px rgba(0,0,0,.55);
+  transform:perspective(900px) translateX(108%) rotateY(-24deg);transform-origin:right center;
+  visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s;
+}
+.drawer.open{transform:perspective(900px) translateX(0) rotateY(0);visibility:visible}
+.drawer-head{display:flex;align-items:center;justify-content:space-between}
+.drawer-links{display:flex;flex-direction:column;gap:6px;flex:1;overflow:auto}
+.drawer-links a{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;color:var(--ink);font-weight:600;border:1px solid transparent;transition:background .2s,border-color .2s}
+.drawer-links a .ic{color:#8fb4ff}
+.drawer-links a:hover,.drawer-links a:active{background:rgba(123,92,255,.14);border-color:rgba(143,130,255,.35)}
+
+/* ---------- ریل کناری ---------- */
+.rail{
+  position:fixed;right:16px;top:50%;z-index:40;transform:translateY(-50%);
+  display:none;flex-direction:column;gap:6px;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.rail.show{opacity:1;pointer-events:auto}
+.rail button{position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;color:var(--mute);font-size:.8rem}
+.rail button span{position:absolute;right:calc(100% + 4px);top:50%;margin-top:-.8em;line-height:1.6;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s;white-space:nowrap;pointer-events:none;padding:0 8px;border-radius:8px;background:rgba(6,10,20,.7)}
+.rail button i{width:10px;height:10px;border-radius:50%;border:2px solid rgba(160,175,255,.55);transition:all .3s;flex:none}
+.rail button:hover span,.rail button.on span{opacity:1;transform:none;color:#fff}
+.rail button.on i{background:var(--grad);border-color:transparent;transform:scale(1.35);box-shadow:0 0 14px rgba(123,92,255,.9)}
+
+/* ---------- سفر سه‌بعدی ---------- */
+.journey{position:relative;height:650vh;height:650svh}
+.stage{
+  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  perspective:var(--depth);perspective-origin:50% 42%;
+}
+.rig,.world{position:absolute;inset:0;transform-style:preserve-3d}
+.scene{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transform:translateZ(calc(var(--i) * var(--depth) * -1));transform-style:preserve-3d;
+  will-change:opacity;
+}
+.portal{
+  position:absolute;left:50%;top:50%;width:min(82vw,980px);aspect-ratio:16/10;border-radius:56px;
+  border:2px solid rgba(123,92,255,.55);
+  box-shadow:0 0 50px rgba(123,92,255,.35),inset 0 0 70px rgba(56,168,255,.14);
+  transform:translate(-50%,-50%) translateZ(calc(var(--i) * var(--depth) * -1));
+  pointer-events:none;will-change:opacity;opacity:0;
+}
+.sc{
+  width:min(1120px,94vw);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(20px,4vw,64px);align-items:center;padding:calc(var(--nav-h) + 14px) 0 34px;
+  transform-style:preserve-3d;
+}
+.sc-text{transform:translateZ(36px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.sc-art{display:grid;place-items:center;height:clamp(300px,52vh,470px);transform:translateZ(70px);transform-style:preserve-3d}
+.sc-text h1{font-size:clamp(2.1rem,5.4vw,4.3rem);line-height:1.25;font-weight:900;letter-spacing:-.5px}
+.sc-text h2{font-size:clamp(1.65rem,3.8vw,3rem);line-height:1.35;font-weight:900}
+.sc-text p{color:var(--dim);font-size:clamp(.96rem,1.5vw,1.14rem);max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.cta-row.center{justify-content:center}
+
+.hint{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--mute);font-size:.8rem;transition:opacity .4s;pointer-events:none;
+}
+.hint i{width:22px;height:36px;border-radius:14px;border:2px solid rgba(160,175,255,.5);position:relative}
+.hint i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#9fb4ff;animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.progress{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.progress i{display:block;height:100%;width:100%;background:var(--grad);transform-origin:right center;transform:scaleX(0)}
+
+/* --- هنر صحنه ۰: اوربیت --- */
+.orb{position:relative;width:340px;height:340px;transform-style:preserve-3d;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+.orb-glow{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.5),rgba(56,168,255,.16) 45%,transparent 68%);animation:pulse 4.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.75}}
+.orb-logo{position:absolute;left:50%;top:50%;width:46%;height:auto;border-radius:27%;transform:translate(-50%,-50%) translateZ(50px);box-shadow:0 0 60px rgba(123,92,255,.65),0 0 120px rgba(56,168,255,.35)}
+.ring{position:absolute;inset:4%;border-radius:50%;border:1.5px solid;border-color:rgba(56,168,255,.85) rgba(123,92,255,.15) rgba(255,79,163,.85) rgba(123,92,255,.15);transform-style:preserve-3d}
+.ring.r1{animation:spinA 14s linear infinite}
+.ring.r2{inset:-6%;animation:spinB 21s linear infinite}
+.ring.r3{inset:16%;animation:spinC 11s linear infinite}
+@keyframes spinA{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes spinB{from{transform:rotateY(72deg) rotateZ(0)}to{transform:rotateY(72deg) rotateZ(-360deg)}}
+@keyframes spinC{from{transform:rotateX(35deg) rotateY(50deg) rotateZ(0)}to{transform:rotateX(35deg) rotateY(50deg) rotateZ(360deg)}}
+.sat{
+  position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:16px;display:grid;place-items:center;
+  background:rgba(18,24,54,.9);border:1px solid rgba(143,130,255,.5);color:#9ec4ff;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  animation:orbit 16s linear infinite;
+}
+.sat .ic{width:24px;height:24px}
+.sat.s1{--a:0}.sat.s2{--a:90}.sat.s3{--a:180}.sat.s4{--a:270}
+@keyframes orbit{
+  from{transform:rotateY(calc(var(--a) * 1deg)) translateZ(188px) rotateY(calc(var(--a) * -1deg))}
+  to{transform:rotateY(calc(var(--a) * 1deg + 360deg)) translateZ(188px) rotateY(calc(var(--a) * -1deg - 360deg))}
+}
+
+/* --- صحنه ۱: گفت‌وگو --- */
+.chatstack{position:relative;width:400px;height:350px;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(5deg)}
+.bubble{
+  position:absolute;padding:14px 18px;border-radius:20px;font-size:.98rem;line-height:1.8;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.4);
+}
+.bubble small{display:block;font-size:.72rem;color:var(--mute);font-weight:700;margin-bottom:2px;letter-spacing:.3px}
+.bubble.me{background:linear-gradient(135deg,rgba(56,168,255,.28),rgba(123,92,255,.3));border-color:rgba(143,130,255,.45)}
+.bubble.b1{top:0;right:0;width:78%;transform:translateZ(20px);border-end-end-radius:6px}
+.bubble.b2{top:98px;left:0;width:88%;min-height:128px;transform:translateZ(58px);border-end-start-radius:6px}
+.bubble.b3{bottom:0;right:4%;width:82%;transform:translateZ(96px);display:flex;align-items:center;gap:10px;font-size:.9rem;color:#c9d4ff}
+.bubble.b3 .ic{width:22px;height:22px;color:#ff8bc8}
+.caret{display:inline-block;width:2px;height:1.05em;margin-inline-start:3px;vertical-align:-3px;background:#8fb4ff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.cap{position:absolute;bottom:-28px;left:0;color:var(--mute);font-size:.78rem}
+
+/* --- صحنه ۲: تصویر --- */
+.frames{position:relative;width:440px;height:340px;transform-style:preserve-3d}
+.frame{
+  position:absolute;top:30px;width:164px;height:236px;border-radius:20px;padding:8px;
+  background:rgba(18,24,54,.92);border:1px solid rgba(143,130,255,.4);box-shadow:0 24px 50px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;gap:8px;animation:floaty 8s ease-in-out infinite;
+}
+.frame span{font-size:.8rem;text-align:center;color:#c9d4ff;font-weight:600}
+.frame .art{flex:1;border-radius:13px;position:relative;overflow:hidden}
+.frame.f1{right:0;transform:rotateY(-26deg) translateZ(10px)}
+.frame.f2{right:138px;top:0;width:172px;height:252px;transform:translateZ(90px);animation-delay:-2s}
+.frame.f3{left:0;transform:rotateY(26deg) translateZ(10px);animation-delay:-4s}
+.art-a{background:radial-gradient(circle at 72% 26%,#ffe08a 0 11%,rgba(255,224,138,0) 12%),linear-gradient(180deg,#ff8a5c,#8a5cff 58%,#1b2058)}
+.art-a::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(135deg,#0d1234 0 40%,transparent 41%),linear-gradient(225deg,#161c4b 0 46%,transparent 47%);background-size:60% 100%,70% 100%;background-position:left bottom,right bottom;background-repeat:no-repeat}
+.art-b{background:radial-gradient(circle at 30% 30%,#52e0c4,transparent 42%),radial-gradient(circle at 75% 68%,#ff5fa8,transparent 46%),linear-gradient(160deg,#18205c,#0b1030)}
+.art-c{background:conic-gradient(from 210deg at 50% 55%,#38a8ff,#7b5cff,#ff4fa3,#38a8ff);filter:saturate(1.1)}
+.art-c::after{content:"";position:absolute;inset:22%;border-radius:50%;background:rgba(6,10,28,.82)}
+
+/* --- صحنه ۳: ابزارها --- */
+.carousel-wrap{position:relative;width:420px;height:340px}
+.carousel{position:absolute;inset:0;transform-style:preserve-3d}
+.tok{
+  position:absolute;left:50%;top:50%;width:122px;height:122px;margin:-61px;border-radius:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(160deg,rgba(40,50,110,.92),rgba(16,22,52,.94));border:1px solid rgba(143,130,255,.45);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);will-change:transform,opacity;
+}
+.tok .ic{width:34px;height:34px;color:#9ec4ff}
+.tok b{font-size:.9rem;font-weight:700}
+
+/* --- صحنه ۴: گوشی --- */
+.phone-wrap{display:grid;place-items:center;perspective:1000px}
+.phone{
+  position:relative;width:230px;height:440px;border-radius:36px;padding:9px;
+  background:linear-gradient(160deg,#2a3270,#10163a);border:1px solid rgba(160,175,255,.4);
+  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 70px rgba(123,92,255,.35);
+  transform:rotateY(-22deg) rotateX(6deg);transform-style:preserve-3d;
+}
+.notch{position:absolute;top:13px;left:50%;width:62px;height:16px;margin-left:-31px;border-radius:10px;background:#050816;z-index:2}
+.screen{height:100%;border-radius:28px;background:linear-gradient(180deg,#0a0f28,#070b1c);padding:38px 12px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.ph-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:.86rem}
+.ph-head img{border-radius:7px}
+.ph-msg{padding:8px 11px;border-radius:14px;font-size:.78rem;line-height:1.7;max-width:88%}
+.ph-msg.me{align-self:flex-end;background:linear-gradient(135deg,rgba(56,168,255,.35),rgba(123,92,255,.38))}
+.ph-msg.ai{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.ph-input{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:14px;border:1px solid var(--line);font-size:.74rem;color:var(--mute)}
+.ph-input i{width:22px;height:22px;border-radius:8px;background:var(--grad)}
+
+/* --- صحنه ۵: بازی‌خونه --- */
+.games{display:grid;grid-template-columns:repeat(5,92px);gap:12px;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-8deg)}
+.gt{
+  position:relative;height:108px;border-radius:20px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  text-align:center;font-size:.74rem;font-weight:700;line-height:1.5;
+  background:linear-gradient(170deg,hsla(var(--h),85%,60%,.28),rgba(14,19,46,.92) 70%);
+  border:1px solid hsla(var(--h),90%,70%,.45);box-shadow:0 14px 30px rgba(0,0,0,.4);
+  transform:translateZ(calc(var(--z) * 1px));animation:bob 5s ease-in-out infinite;
+}
+.gt:nth-child(2n){animation-delay:-1.4s}.gt:nth-child(3n){animation-delay:-2.6s}.gt:nth-child(5n){animation-delay:-3.4s}
+@keyframes bob{50%{translate:0 -7px}}
+.gt .ic{width:28px;height:28px;color:hsl(var(--h),95%,78%)}
+.gt em{position:absolute;top:-9px;font-style:normal;font-size:.62rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--grad);color:#fff;letter-spacing:.5px}
+
+/* ---------- بخش‌های عادی ---------- */
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+.wrap.narrow{width:min(820px,92vw)}
+.section{position:relative;padding:clamp(60px,9vw,110px) 0}
+.section.slim{padding:20px 0}
+.sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:clamp(30px,5vw,52px)}
+.sec-head h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:900;line-height:1.35}
+.sec-head p{color:var(--dim);max-width:36em}
+
+.card{
+  background:linear-gradient(180deg,rgba(24,31,66,.82),rgba(12,17,40,.88));
+  border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;
+}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,border-color .3s,box-shadow .3s}
+.tilt:hover{border-color:rgba(160,175,255,.5);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(123,92,255,.18)}
+.grid{display:grid;gap:18px}
+.feat-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.feat-grid .card>.ic{width:26px;height:26px;padding:11px;box-sizing:content-box;border-radius:15px;background:rgba(123,92,255,.16);color:#9ec4ff;margin-bottom:14px}
+.card h3{font-size:1.12rem;font-weight:800;margin-bottom:6px}
+.card p{color:var(--dim);font-size:.94rem}
+
+.stats{padding:0 0 10px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:26px;border-radius:28px;border:1px solid var(--line);background:rgba(14,19,44,.72)}
+.stat{text-align:center;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;line-height:1.3}
+.stat span{color:var(--dim);font-size:.9rem}
+
+.dl-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.card.big{padding:30px}
+.dl-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.dl-top small{color:var(--mute)}
+.ticks{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:9px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;color:var(--dim);font-size:.94rem}
+.ticks .ic{width:18px;height:18px;margin-top:5px;color:#46e6a8;stroke-width:2.4}
+.steps{margin:0 0 20px;padding-inline-start:22px;color:var(--dim);display:flex;flex-direction:column;gap:8px;font-size:.94rem}
+.note{margin-top:18px;font-size:.84rem;color:var(--mute)}
+.note a,.fine a,.ans a{color:#9ec4ff;text-decoration:underline;text-underline-offset:3px}
+
+.plan-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:6px;padding:28px 24px}
+.plan small{color:var(--mute)}
+.plan .price{margin:12px 0 14px;display:flex;flex-direction:column}
+.plan .price b{font-size:2.5rem;font-weight:900;line-height:1.3}
+.plan .price span{color:var(--dim);font-size:.86rem}
+.plan .ticks{flex:1}
+.plan.hot{border-color:rgba(168,140,255,.7);background:linear-gradient(180deg,rgba(60,48,140,.55),rgba(14,19,46,.92));box-shadow:0 0 0 1px rgba(168,140,255,.3),0 30px 70px rgba(80,60,200,.3)}
+.badge{position:absolute;top:-13px;inset-inline-start:22px;padding:3px 14px;border-radius:999px;background:var(--grad);font-size:.78rem;font-weight:800}
+.fine{margin-top:26px;color:var(--mute);font-size:.84rem;text-align:center;max-width:62em;margin-inline:auto}
+
+.voice{display:flex;align-items:center;gap:20px;padding:26px 28px}
+.voice>div{flex:1}
+.voice h3{font-size:1.2rem}
+
+.faq{display:flex;flex-direction:column;gap:12px}
+.qa{border:1px solid var(--line);border-radius:18px;background:rgba(14,19,44,.82);overflow:hidden;transition:border-color .3s}
+.qa.open{border-color:rgba(160,175,255,.5)}
+.qa>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 20px;text-align:start;font-weight:700;font-size:1.02rem}
+.qa>button .ic{transition:transform .3s;color:#9ec4ff}
+.qa.open>button .ic{transform:rotate(180deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.ans>p{min-height:0;overflow:hidden;padding-inline:20px;color:var(--dim);font-size:.95rem}
+.ans>p::after{content:"";display:block;height:18px}
+
+.cta-card{
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:clamp(34px,6vw,64px) 22px;border-radius:34px;
+  background:radial-gradient(circle at 50% 0,rgba(123,92,255,.32),transparent 60%),linear-gradient(180deg,rgba(24,31,70,.85),rgba(10,14,34,.92));
+  border:1px solid rgba(160,175,255,.3);
+}
+.cta-card img{border-radius:24px;box-shadow:0 0 50px rgba(123,92,255,.6)}
+.cta-card h2{font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:900}
+.cta-card p{color:var(--dim)}
+
+.footer{padding:44px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(4,7,16,.6)}
+.foot{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.foot-brand{display:flex;align-items:center;gap:10px;font-size:1.2rem}
+.foot-brand img{border-radius:11px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
+.foot-links a{color:var(--dim);font-size:.92rem}
+.foot-links a:hover{color:#fff}
+.copy{color:var(--mute);font-size:.82rem}
+
+/* ---------- نمایش تدریجی ---------- */
+.js .reveal{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1);animation:revealFallback .5s 3.5s forwards}
+.js .reveal.in{opacity:1;translate:0 0;animation:none}
+@keyframes revealFallback{to{opacity:1;translate:0 0}}
+
+/* ---------- بدون جاوااسکریپت ---------- */
+.no-js .journey{height:auto}
+.no-js .stage{position:static;height:auto;overflow:visible;perspective:none}
+.no-js .rig,.no-js .world{position:static}
+.no-js .scene{position:relative;transform:none;min-height:80vh}
+.no-js .portal,.no-js .hint,.no-js .progress,.no-js .rail{display:none}
+
+/* ---------- حالت سبک (گوشی‌های ضعیف) و کاهش حرکت ---------- */
+.lite .aurora i{animation:none}
+.lite .nav.solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,10,20,.94)}
+.lite .ring,.lite .sat,.lite .orb,.lite .orb-glow,.lite .frame,.lite .gt{animation:none}
+.lite .ring.r1{transform:rotateX(68deg)}.lite .ring.r2{transform:rotateY(72deg)}.lite .ring.r3{transform:rotateX(35deg) rotateY(50deg)}
+.lite .sat.s1{transform:translate(-120px,-70px)}.lite .sat.s2{transform:translate(120px,-70px)}.lite .sat.s3{transform:translate(-120px,80px)}.lite .sat.s4{transform:translate(120px,80px)}
+.lite .tilt{transition:none}
+@media (prefers-reduced-motion:reduce){
+  .aurora i,.ring,.sat,.orb,.orb-glow,.frame,.gt,.chip .dot,.hint i::after,.caret{animation:none!important}
+  .js .reveal{opacity:1;translate:0 0;transition:none;animation:none}
+  .drawer,.scrim{transition-duration:.01s}
+}
+
+/* ---------- واکنش‌گرا ---------- */
+@media (min-width:1100px){
+  .nav-links{display:flex}
+  .menu-btn{display:none}
+}
+@media (min-width:900px){
+  .rail{display:flex}
+}
+@media (max-width:900px){
+  .sc{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:calc(var(--nav-h) + 4px);padding-bottom:20px;align-content:center}
+  .sc-art{order:-1;height:clamp(150px,29vh,250px)}
+  .sc-text{align-items:center;text-align:center;gap:10px}
+  .sc-text p{font-size:.92rem;line-height:1.75}
+  .sc-text h1{font-size:clamp(1.9rem,8vw,2.6rem)}
+  .sc-text h2{font-size:clamp(1.4rem,6vw,1.9rem)}
+  .cta-row{justify-content:center;gap:9px}
+  .cta-row .btn{min-height:44px;padding:8px 18px;font-size:.94rem}
+  .sc-art>*{scale:var(--as,.6)}
+  .orb{--as:1}
+  .sc-art .orb{scale:.56}
+  .sc-art .chatstack{scale:.52}
+  .sc-art .frames{scale:.58}
+  .sc-art .carousel-wrap{scale:.6}
+  .sc-art .phone-wrap{scale:.4}
+  .sc-art .games{scale:.6}
+  .cap{display:none}
+  .portal{border-radius:36px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .dl-grid{grid-template-columns:1fr}
+  .plan-grid{grid-template-columns:1fr}
+  .voice{flex-direction:column;text-align:center}
+}
+@media (max-width:900px) and (max-height:720px){
+  .sc-art{height:clamp(120px,24vh,180px)}
+  .sc-text p{font-size:.86rem}
+  .sc-art .orb{scale:.46}.sc-art .chatstack{scale:.48}.sc-art .frames{scale:.48}.sc-art .carousel-wrap{scale:.5}.sc-art .phone-wrap{scale:.36}.sc-art .games{scale:.46}
+}
+@media (max-width:520px){
+  .nav-actions .btn-sm{padding:6px 14px;font-size:.86rem}
+  .brand{font-size:1.05rem}
+  .hint{display:none}
+}
+
+@media (min-width:901px){.sc-hero .orb{scale:1.18}}
+
+/* ---------- روانی: صحنه‌های نامرئی نه رسم می‌شوند نه انیمیشن می‌خورند ---------- */
+.scene.hid{visibility:hidden}
+.scene.idle,.scene.idle *,.scene.idle *::before,.scene.idle *::after{animation-play-state:paused!important}
+.mid .aurora i{animation:none}
+.mid .nav.solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,10,20,.92)}
+@media (hover:none){
+  .nav.solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,10,20,.9)}
+}
+
+</style>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Suvreno","alternateName":["سوورنو","سوورِنو","suvreno.ir"],"inLanguage":"fa","url":"https://suvreno.ir/"}
@@ -478,6 +916,423 @@
   </div>
 </footer>
 
-<script src="script_1.js?v=2" defer></script>
+<script>
+/* Suvreno — اسکریپت سایت سه‌بعدی (script_1.js)
+   هر بخش جدا و داخل try/catch است تا خطای یکی بقیه را خراب نکند. بدون هیچ کتابخانه‌ی بیرونی. */
+(function () {
+  "use strict";
+
+  var doc = document, root = doc.documentElement;
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn("suvreno-site:", e); } }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---------- تنظیمات و تشخیص گوشی ضعیف ---------- */
+  var q = location.search || "";
+  var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var lite = false;
+  safe(function () {
+    var weak = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+               (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+    lite = !!weak;
+    if (/[?&]lite=1/.test(q)) lite = true;
+    if (/[?&]lite=0/.test(q)) lite = false;
+    if (lite) root.classList.add("lite");
+  });
+  var finePointer = !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
+
+  var DEPTH = 900;          // باید با --depth در CSS یکی باشد
+  var LAST = 5;             // آخرین صحنه
+
+  /* ---------- عناصر ---------- */
+  var nav = $("#nav"), menuBtn = $("#menuBtn"), drawer = $("#drawer"), drawerClose = $("#drawerClose"), scrim = $("#scrim");
+  var rail = $("#rail"), journey = $("#journey"), stage = $("#stage"), rig = $("#rig"), world = $("#world");
+  var hint = $("#hint"), bar = $("#bar"), carousel = $("#carousel"), phone = $("#phone");
+  var scenes = $$(".scene"), portals = $$(".portal"), toks = $$(".tok", carousel || doc);
+  var railBtns = rail ? $$("button[data-go]", rail) : [];
+
+  var vh = window.innerHeight, jTop = 0, jValid = false;
+  var cur = 0, target = 0;
+  var needsRender = true, running = false, mid = false, lastDraw = 0, fpsN = 0, fpsSum = 0, fpsRounds = 0, lastT = 0, scrolled = false;
+  var lastY = -1, px = 0, py = 0, tpx = 0, tpy = 0;
+  var journeyVisible = true;
+  var sceneState = [];      // آخرین opacity و inert هر صحنه
+
+  function absTop(el) {
+    var r = el.getBoundingClientRect();
+    return r.top + (window.pageYOffset || root.scrollTop || 0);
+  }
+  function measure() {
+    safe(function () {
+      vh = stage ? stage.offsetHeight || window.innerHeight : window.innerHeight;
+      jTop = journey ? absTop(journey) : 0;
+      jValid = !!(journey && stage);
+    });
+  }
+  function scrollY() { return window.pageYOffset || root.scrollTop || 0; }
+
+  function smoothTo(y, instant) {
+    y = Math.max(0, Math.round(y));
+    try {
+      window.scrollTo({ top: y, behavior: (reduced || instant) ? "auto" : "smooth" });
+    } catch (e) { window.scrollTo(0, y); }
+  }
+  function sceneY(i) { return jTop + clamp(i, 0, LAST) * vh + (i >= LAST ? 2 : 0); }
+
+  /* ---------- موتور سفر سه‌بعدی ---------- */
+  function setScene(i, op) {
+    var el = scenes[i]; if (!el) return;
+    var st = sceneState[i] || (sceneState[i] = { op: -1, off: null, gone: null, idle: null });
+    if (Math.abs(st.op - op) > 0.004) { el.style.opacity = op.toFixed(3); st.op = op; }
+    var gone = op < 0.02, idle = op < 0.5;
+    if (st.gone !== gone) { st.gone = gone; el.classList.toggle("hid", gone); }
+    if (st.idle !== idle) { st.idle = idle; el.classList.toggle("idle", idle); }
+    var off = op < 0.32;
+    if (st.off !== off) {
+      st.off = off;
+      if (off) { el.setAttribute("inert", ""); el.setAttribute("aria-hidden", "true"); }
+      else { el.removeAttribute("inert"); el.removeAttribute("aria-hidden"); }
+    }
+  }
+
+  var typed = false;
+  var TYPE_TEXT = "یک کافه‌ی کتاب با نوبت‌دهی آنلاین؛ هر هفته یک تخفیف برای مشتری‌های همیشگی.";
+  function typeOnce() {
+    if (typed) return; typed = true;
+    var el = $("#typeOut"); if (!el) return;
+    if (reduced) { el.textContent = TYPE_TEXT; return; }
+    var n = 0;
+    var iv = setInterval(function () {
+      n++; el.textContent = TYPE_TEXT.slice(0, n);
+      if (n >= TYPE_TEXT.length) clearInterval(iv);
+    }, 36);
+  }
+
+  function renderJourney(time) {
+    if (!jValid) return;
+    var span = world ? 1 : 0; if (!span) return;
+    world.style.transform = "translate3d(0,0," + (cur * DEPTH).toFixed(1) + "px)";
+
+    for (var i = 0; i < scenes.length; i++) {
+      var d = i - cur, op;
+      if (d < 0) op = clamp(1 + d * 2.6, 0, 1);
+      else op = clamp(1 - d * 2.2, 0, 1);
+      setScene(i, op);
+    }
+    for (var p = 0; p < portals.length; p++) {
+      var pd = Math.abs((p + 0.5) - cur);
+      portals[p].style.opacity = (clamp(1 - pd * 2.2, 0, 1) * 0.9).toFixed(3);
+    }
+    if (bar) bar.style.transform = "scaleX(" + clamp(cur / LAST, 0, 1).toFixed(4) + ")";
+    if (hint) hint.style.opacity = cur > 0.2 ? "0" : "1";
+
+    // دکمه‌های ریل
+    var idx = Math.round(cur);
+    for (var b = 0; b < railBtns.length; b++) {
+      var on = (+railBtns[b].getAttribute("data-go")) === idx;
+      if (on !== railBtns[b]._on) {
+        railBtns[b]._on = on;
+        railBtns[b].classList.toggle("on", on);
+        if (on) railBtns[b].setAttribute("aria-current", "step"); else railBtns[b].removeAttribute("aria-current");
+      }
+    }
+
+    // گوشی: با نزدیک‌شدن می‌چرخد
+    if (phone && Math.abs(cur - 4) < 1.3) {
+      var ry = -12 + (cur - 4) * 30;
+      phone.style.transform = "rotateY(" + ry.toFixed(1) + "deg) rotateX(6deg)";
+    }
+
+    // چرخ‌فلک ابزارها
+    if (toks.length && Math.abs(cur - 3) < 1.3) {
+      var R = 150, base = cur * 70 + ((reduced || lite) ? 0 : (time || 0) * 0.012);
+      for (var k = 0; k < toks.length; k++) {
+        var th = (k * (360 / toks.length) + base) * Math.PI / 180;
+        var x = Math.sin(th) * R * 1.35, z = Math.cos(th) * R;
+        var f = (z + R) / (2 * R);                 // ۰ تا ۱ (پشت تا جلو)
+        var sc = 0.72 + 0.34 * f;
+        toks[k].style.transform = "translate3d(" + x.toFixed(1) + "px,0," + z.toFixed(1) + "px) scale(" + sc.toFixed(3) + ")";
+        toks[k].style.opacity = (0.32 + 0.68 * f).toFixed(3);
+        toks[k].style.zIndex = Math.round(f * 10);
+      }
+    }
+
+    if (cur > 0.55) typeOnce();
+  }
+
+  /* ---------- ستاره‌ها ---------- */
+  var cv = $("#stars"), cx = null, stars = [], cw = 0, ch = 0, dpr = 1;
+  function initStars() {
+    if (!cv || !cv.getContext) return;
+    cx = cv.getContext("2d");
+    dpr = 1;
+    cw = window.innerWidth; ch = window.innerHeight;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    var n = lite ? 40 : 90; stars = [];
+    for (var i = 0; i < n; i++) {
+      stars.push({ x: Math.random() * cw, y: Math.random() * ch, r: Math.random() * 1.3 + 0.3,
+                   z: Math.random() * 0.9 + 0.1, t: Math.random() * 6.28, c: Math.random() < 0.3 ? "168,150,255" : "190,215,255" });
+    }
+  }
+  function drawStars(time) {
+    if (!cx) return;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.clearRect(0, 0, cw, ch);
+    var sy = scrollY();
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var y = (s.y - sy * 0.12 * s.z) % ch; if (y < 0) y += ch;
+      var a = lite || mid || reduced ? 0.7 * s.z : (0.35 + 0.55 * Math.abs(Math.sin(s.t + (time || 0) * 0.0012))) * s.z + 0.12;
+      cx.fillStyle = "rgba(" + s.c + "," + a.toFixed(3) + ")";
+      if (s.r < 1) cx.fillRect(s.x, y, s.r * 2, s.r * 2);
+      else { cx.beginPath(); cx.arc(s.x, y, s.r, 0, 6.2832); cx.fill(); }
+    }
+  }
+
+  /* ---------- حلقه‌ی اصلی ---------- */
+  function tick(time) {
+    running = false;
+    if (doc.hidden) return;
+
+    var y = scrollY();
+    var busy = scrolled || needsRender || (jValid && Math.abs(target - cur) > 0.0006) || (jValid && Math.abs(cur - 3) < 1.3 && !lite && !reduced);
+    // وقتی کاربر اسکرول نمی‌کند، فقط حدود ۲۰ بار در ثانیه بروز کن (چشمک ستاره‌ها)
+    if (!busy && time - lastDraw < 48) { if (journeyVisible && !lite && !mid && !reduced) wake(); return; }
+    lastDraw = time;
+
+    // سنجش روانی: اگر گوشی کند بود، افکت‌های سنگین پس‌زمینه ساده می‌شود (۳بعدی سر جایش می‌ماند)
+    if (busy && !mid && !lite && lastT && time - lastT < 200) {
+      fpsSum += time - lastT; fpsN++;
+      if (fpsN >= 50) {
+        if (fpsSum / fpsN > 30) { mid = true; root.classList.add("mid"); }
+        fpsN = 0; fpsSum = 0; if (++fpsRounds >= 3) fpsRounds = 99;
+      }
+    }
+    lastT = busy ? time : 0;
+    scrolled = false;
+    if (jValid) {
+      var raw = (y - jTop) / vh;
+      target = clamp(raw, 0, LAST);
+      var diff = target - cur;
+      if (reduced || lite && Math.abs(diff) < 0.0008) cur = target;
+      else cur += diff * (lite || mid ? 0.15 : 0.09);
+      if (Math.abs(target - cur) < 0.0006) cur = target;
+
+      // دیده‌شدن سفر (برای ریل)
+      var rTop = jTop - y, rBot = rTop + journey.offsetHeight;
+      journeyVisible = rTop < vh * 0.5 && rBot > vh * 0.5;
+      if (rail) rail.classList.toggle("show", journeyVisible);
+    }
+
+    // پارالاکس موشواره
+    var movingPointer = false;
+    if (rig && finePointer && !reduced && !lite && !mid) {
+      px += (tpx - px) * 0.07; py += (tpy - py) * 0.07;
+      if (Math.abs(tpx - px) > 0.002 || Math.abs(tpy - py) > 0.002) movingPointer = true;
+      rig.style.transform = "rotateY(" + (px * 3.2).toFixed(2) + "deg) rotateX(" + (-py * 2.2).toFixed(2) + "deg)";
+    }
+
+    if (nav) nav.classList.toggle("solid", y > 20);
+
+    if (journeyVisible || needsRender) renderJourney(time);
+    needsRender = false;
+    drawStars(time);
+
+    var settling = jValid && Math.abs(target - cur) > 0.0006;
+    var animated = journeyVisible && !lite && !mid && !reduced;   // چشمک ستاره‌ها
+    if (settling || movingPointer || animated) wake();
+  }
+  function wake() {
+    if (running) return;
+    running = true;
+    window.requestAnimationFrame(tick);
+  }
+  function request() { needsRender = true; scrolled = true; wake(); }
+
+  /* ---------- ناوبری و پیوندها ---------- */
+  function goToHash(hash, instant) {
+    if (!hash || hash === "#") return false;
+    var id = hash.slice(1), el = null;
+    try { el = doc.getElementById(decodeURIComponent(id)); } catch (e) {}
+    if (!el) return false;
+    measure();
+    if (el.classList && el.classList.contains("scene") && journey && journey.contains(el)) {
+      smoothTo(sceneY(+el.getAttribute("data-i") || 0), instant);
+    } else if (el === journey) {
+      smoothTo(jTop, instant);
+    } else {
+      var navH = nav ? nav.offsetHeight : 64;
+      smoothTo(absTop(el) - navH - 8, instant);
+    }
+    return true;
+  }
+
+  safe(function () {
+    doc.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[href^='#']") : null;
+      if (!a) return;
+      var h = a.getAttribute("href");
+      if (!h || h === "#") return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      var sc = a.getAttribute("data-scene");
+      var done = false;
+      if (sc !== null && journey) { measure(); smoothTo(sceneY(+sc)); done = true; }
+      else done = goToHash(h, false);
+      if (done) {
+        e.preventDefault();
+        closeDrawer(true);
+        try { history.replaceState(null, "", h); } catch (er) {}
+      }
+    });
+  });
+
+  safe(function () {
+    railBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        measure(); smoothTo(sceneY(+b.getAttribute("data-go")));
+      });
+    });
+  });
+
+  /* ---------- منوی کناری ---------- */
+  var drawerOpen = false;
+  function openDrawer() {
+    if (!drawer || drawerOpen) return;
+    drawerOpen = true;
+    drawer.classList.add("open"); if (scrim) scrim.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
+    root.style.overflow = "hidden";
+    safe(function () { setTimeout(function () { if (drawerClose) drawerClose.focus(); }, 60); });
+  }
+  function closeDrawer(noFocus) {
+    if (!drawer || !drawerOpen) return;
+    drawerOpen = false;
+    drawer.classList.remove("open"); if (scrim) scrim.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    if (menuBtn) { menuBtn.setAttribute("aria-expanded", "false"); if (!noFocus) menuBtn.focus(); }
+    root.style.overflow = "";
+  }
+  safe(function () {
+    if (menuBtn) menuBtn.addEventListener("click", function () { drawerOpen ? closeDrawer() : openDrawer(); });
+    if (drawerClose) drawerClose.addEventListener("click", function () { closeDrawer(); });
+    if (scrim) scrim.addEventListener("click", function () { closeDrawer(); });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") closeDrawer();
+      if (e.key === "Tab" && drawerOpen && drawer) {            // نگه‌داشتن فوکوس داخل منو
+        var f = $$("a[href],button", drawer);
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  });
+
+  /* ---------- نمایش تدریجی و شمارنده ---------- */
+  var FA = "۰۱۲۳۴۵۶۷۸۹";
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA.charAt(+d); }); }
+  safe(function () {
+    var items = $$(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); }
+    else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    var counters = $$("[data-count]");
+    function run(el) {
+      var to = +el.getAttribute("data-count") || 0;
+      if (reduced || to === 0) { el.textContent = fa(to); return; }
+      var t0 = null, dur = 1100;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fa(Math.round(to * e));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if (!("IntersectionObserver" in window)) counters.forEach(run);
+    else {
+      var io2 = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { run(en.target); io2.unobserve(en.target); } });
+      }, { threshold: 0.6 });
+      counters.forEach(function (el) { io2.observe(el); });
+    }
+  });
+
+  /* ---------- سوالات متداول ---------- */
+  safe(function () {
+    var list = $("#faqList"); if (!list) return;
+    list.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".qa > button") : null;
+      if (!btn) return;
+      var qa = btn.parentNode, open = !qa.classList.contains("open");
+      $$(".qa.open", list).forEach(function (o) {
+        if (o !== qa) { o.classList.remove("open"); o.firstElementChild.setAttribute("aria-expanded", "false"); }
+      });
+      qa.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* ---------- کج‌شدن کارت‌ها با موشواره (فقط دسکتاپ) ---------- */
+  safe(function () {
+    if (!finePointer || lite || reduced) return;
+    $$(".tilt").forEach(function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
+        c.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+      });
+      c.addEventListener("pointerleave", function () {
+        c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg");
+      });
+    });
+  });
+
+  /* ---------- رویدادها ---------- */
+  safe(function () {
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", function () {
+      measure(); initStars();
+      if (drawerOpen && window.innerWidth > 900) closeDrawer(true);
+      request();
+    });
+    window.addEventListener("orientationchange", function () { setTimeout(function () { measure(); initStars(); request(); }, 250); });
+    doc.addEventListener("visibilitychange", function () { if (!doc.hidden) request(); });
+    window.addEventListener("load", function () { measure(); request(); });
+    if (finePointer && !reduced && !lite) {
+      window.addEventListener("pointermove", function (e) {
+        tpx = (e.clientX / window.innerWidth - 0.5) * 2;
+        tpy = (e.clientY / window.innerHeight - 0.5) * 2;
+        wake();
+      }, { passive: true });
+    }
+  });
+
+  /* ---------- شروع ---------- */
+  safe(function () {
+    measure(); initStars();
+    scenes.forEach(function (s, i) { sceneState[i] = { op: -1, off: null, gone: null, idle: null }; });
+    if (location.hash) {
+      window.addEventListener("load", function () {
+        setTimeout(function () { goToHash(location.hash, true); request(); }, 60);
+      });
+    }
+    // اگر صفحه از وسط سفر بازیابی شد، پرش اولیه‌ی نرم نباشد
+    cur = jValid ? clamp((scrollY() - jTop) / vh, 0, LAST) : 0;
+    request();
+  });
+})();
+
+</script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-/* Suvreno — سایت معرفی (نسخه‌ی سه‌بعدی) | style_1.css
+/* Suvreno — سایت معرفی (نسخه‌ی سه‌بعدی) | style.css
    تم تیره‌ی اختصاصی؛ فونت داخلی (بدون وابستگی به سایت خارجی). */
 @font-face{
   font-family:"VazirmatnS";
-  src:url("Vazirmatn_1.woff2") format("woff2");
+  src:url("Vazirmatn.woff2") format("woff2");
   font-weight:100 900;
   font-style:normal;
   font-display:swap;
@@ -312,7 +312,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .note{margin-top:18px;font-size:.84rem;color:var(--mute)}
 .note a,.fine a,.ans a{color:#9ec4ff;text-decoration:underline;text-underline-offset:3px}
 
-.plan-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.plan-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:stretch}
 .plan{display:flex;flex-direction:column;gap:6px;padding:28px 24px}
 .plan small{color:var(--mute)}
 .plan .price{margin:12px 0 14px;display:flex;flex-direction:column}

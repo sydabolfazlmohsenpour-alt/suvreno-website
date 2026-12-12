@@ -167,3 +167,16 @@ body{background-image:radial-gradient(ellipse 800px 600px at 88% -8%,rgba(56,189
 .wrap>h1{background:linear-gradient(90deg,#38bdf8,#ff6fae);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(hover:hover) and (min-width:760px){.wrap{perspective:1200px}.wrap section,.wrap .card,.wrap .plan{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.wrap .card:hover,.wrap .plan:hover{transform:rotateX(2deg) translateZ(10px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(56,189,248,.14)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* نماد اینماد */
+.enamad{display:flex;justify-content:center;margin:4px 0}.enamad img{max-height:96px;width:auto;display:block}
+
+/* رنگ و نشان مخصوص هر پلن */
+.plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plan.p7{border-color:rgba(40,200,150,.6)}.plan.p7 .tag{background:linear-gradient(135deg,#17b890,#2fd6a0);color:#05261c}
+.plan.p30{border-color:rgba(110,150,255,.7)}.plan.p30 .tag{background:linear-gradient(135deg,#4f8cff,#7a63ff);color:#fff}
+.plan.pro{border-color:rgba(255,196,60,.85);box-shadow:0 0 22px rgba(255,196,60,.18)}.plan.pro .tag{background:linear-gradient(135deg,#ffcf5c,#ff9a3c);color:#2a1800}
+.cmp{min-width:700px}
+.cmp th.pr{color:#c98a00}.cmp td.pr{background:rgba(255,196,60,.14);font-weight:700}
+
+.trust-seal{text-align:center;margin:20px 0}.trust-seal a{display:inline-block;background:#fff;padding:6px 12px;border-radius:12px;line-height:0;margin-top:6px}.trust-seal img{max-width:100%;height:auto}

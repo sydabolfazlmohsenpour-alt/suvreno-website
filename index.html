@@ -256,9 +256,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .frame.f1{right:0;transform:rotateY(-26deg) translateZ(10px)}
 .frame.f2{right:138px;top:0;width:172px;height:252px;transform:translateZ(90px);animation-delay:-2s}
 .frame.f3{left:0;transform:rotateY(26deg) translateZ(10px);animation-delay:-4s}
-.art-a{background:radial-gradient(circle at 72% 26%,#ffe08a 0 11%,rgba(255,224,138,0) 12%),linear-gradient(180deg,#ff8a5c,#8a5cff 58%,#1b2058)}
-.art-a::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(135deg,#0d1234 0 40%,transparent 41%),linear-gradient(225deg,#161c4b 0 46%,transparent 47%);background-size:60% 100%,70% 100%;background-position:left bottom,right bottom;background-repeat:no-repeat}
-.art-b{background:radial-gradient(circle at 30% 30%,#52e0c4,transparent 42%),radial-gradient(circle at 75% 68%,#ff5fa8,transparent 46%),linear-gradient(160deg,#18205c,#0b1030)}
+.art-a{background:#1b4f9c url("create-sample.webp") center/cover no-repeat}
+.art-b{background:#24364f url("edit-sample.webp") center/cover no-repeat}
 .art-c{background:conic-gradient(from 210deg at 50% 55%,#38a8ff,#7b5cff,#ff4fa3,#38a8ff);filter:saturate(1.1)}
 .art-c::after{content:"";position:absolute;inset:22%;border-radius:50%;background:rgba(6,10,28,.82)}
 
@@ -293,17 +292,18 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .ph-input i{width:22px;height:22px;border-radius:8px;background:var(--grad)}
 
 /* --- صحنه ۵: بازی‌خونه --- */
-.games{display:grid;grid-template-columns:repeat(5,92px);gap:12px;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-8deg)}
+.games{display:flex;flex-wrap:wrap;justify-content:center;width:494px;gap:10px;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-8deg)}
 .gt{
-  position:relative;height:108px;border-radius:20px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  text-align:center;font-size:.74rem;font-weight:700;line-height:1.5;
+  position:relative;width:74px;height:82px;border-radius:16px;padding:8px 3px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  text-align:center;font-size:.66rem;font-weight:700;line-height:1.45;
   background:linear-gradient(170deg,hsla(var(--h),85%,60%,.28),rgba(14,19,46,.92) 70%);
   border:1px solid hsla(var(--h),90%,70%,.45);box-shadow:0 14px 30px rgba(0,0,0,.4);
   transform:translateZ(calc(var(--z) * 1px));animation:bob 5s ease-in-out infinite;
 }
+.sc-art .games{position:absolute;left:50%;top:50%;translate:-50% -50%}
 .gt:nth-child(2n){animation-delay:-1.4s}.gt:nth-child(3n){animation-delay:-2.6s}.gt:nth-child(5n){animation-delay:-3.4s}
 @keyframes bob{50%{translate:0 -7px}}
-.gt .ic{width:28px;height:28px;color:hsl(var(--h),95%,78%)}
+.gt .ic{width:22px;height:22px;color:hsl(var(--h),95%,78%)}
 .gt em{position:absolute;top:-9px;font-style:normal;font-size:.62rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--grad);color:#fff;letter-spacing:.5px}
 
 /* ---------- بخش‌های عادی ---------- */
@@ -435,10 +435,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .orb{--as:1}
   .sc-art .orb{scale:.56}
   .sc-art .chatstack{scale:.52}
-  .sc-art .frames{scale:.58}
+  .sc-art .frames{scale:.58;translate:max(0px,calc((440px - 94vw) / 2)) -46px}
   .sc-art .carousel-wrap{scale:.6}
   .sc-art .phone-wrap{scale:.4}
-  .sc-art .games{scale:.6}
+  .sc-art .games{scale:.52}
   .cap{display:none}
   .portal{border-radius:36px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
@@ -449,7 +449,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (max-width:900px) and (max-height:720px){
   .sc-art{height:clamp(120px,24vh,180px)}
   .sc-text p{font-size:.86rem}
-  .sc-art .orb{scale:.46}.sc-art .chatstack{scale:.48}.sc-art .frames{scale:.48}.sc-art .carousel-wrap{scale:.5}.sc-art .phone-wrap{scale:.36}.sc-art .games{scale:.46}
+  .sc-art .orb{scale:.46}.sc-art .chatstack{scale:.48}.sc-art .frames{scale:.48}.sc-art .carousel-wrap{scale:.5}.sc-art .phone-wrap{scale:.36}.sc-art .games{scale:.4}
 }
 @media (max-width:520px){
   .nav-actions .btn-sm{padding:6px 14px;font-size:.86rem}
@@ -458,6 +458,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 
 @media (min-width:901px){.sc-hero .orb{scale:1.18}}
+@media (min-width:901px) and (max-width:1099px){.sc-art .games{scale:.8}}
 
 /* ---------- روانی: صحنه‌های نامرئی نه رسم می‌شوند نه انیمیشن می‌خورند ---------- */
 .scene.hid{visibility:hidden}
@@ -698,23 +699,36 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
             <div class="sc-text">
               <span class="chip"><svg class="ic"><use href="#i-game"/></svg>بازی‌خونه</span>
               <h2>با «سووی» <span class="grad">بازی کن</span></h2>
-              <p>۱۰ بازی اختصاصی، سبک و لمسی برای لحظه‌های استراحت. ۷ بازی برای هر کاربرِ واردشده، ۱ بازی ویژه با اشتراک Start و ۲ بازی خفن با اشتراک Plus، Plus Moon یا Pro. بازی کردن نیاز به ورود به حساب دارد.</p>
+              <p>۲۳ بازی اختصاصی دوبعدی و سه‌بعدی، سبک و لمسی برای لحظه‌های استراحت. ۱۰ بازی برای هر کاربرِ واردشده، ۶ بازی ویژه با اشتراک Start و ۷ بازی خفن با اشتراک Plus، Plus Moon یا Pro. بازی کردن نیاز به ورود به حساب دارد.</p>
               <div class="cta-row">
                 <a class="btn btn-glow" href="https://chat.suvreno.ir/">ورود و شروع بازی<svg class="ic"><use href="#i-arrow"/></svg></a>
               </div>
             </div>
             <div class="sc-art">
               <div class="games" aria-hidden="true">
-                <div class="gt" style="--h:210;--z:30"><svg class="ic"><use href="#i-game"/></svg>سبدِ ستاره‌ها</div>
-                <div class="gt" style="--h:260;--z:-10"><svg class="ic"><use href="#i-game"/></svg>پرشِ سووی</div>
-                <div class="gt" style="--h:150;--z:50"><svg class="ic"><use href="#i-game"/></svg>مارِ سووی</div>
+                <div class="gt" style="--h:210;--z:20"><svg class="ic"><use href="#i-game"/></svg>سبدِ ستاره‌ها</div>
+                <div class="gt" style="--h:260;--z:-8"><svg class="ic"><use href="#i-game"/></svg>پرشِ سووی</div>
+                <div class="gt" style="--h:150;--z:32"><svg class="ic"><use href="#i-game"/></svg>مارِ سووی</div>
                 <div class="gt" style="--h:300;--z:0"><svg class="ic"><use href="#i-game"/></svg>جفت‌یابِ سووی</div>
-                <div class="gt" style="--h:190;--z:40"><svg class="ic"><use href="#i-game"/></svg>آجرشکنِ نور</div>
-                <div class="gt" style="--h:330;--z:-20"><svg class="ic"><use href="#i-game"/></svg>برجِ نور</div>
-                <div class="gt" style="--h:240;--z:20"><svg class="ic"><use href="#i-game"/></svg>طوفانِ شهاب</div>
-                <div class="gt tier" style="--h:40;--z:60"><svg class="ic"><use href="#i-game"/></svg>۲۰۴۸ سووی<em>START</em></div>
-                <div class="gt tier" style="--h:320;--z:10"><svg class="ic"><use href="#i-game"/></svg>مسابقه‌ی نئونی<em>PLUS</em></div>
-                <div class="gt tier" style="--h:280;--z:35"><svg class="ic"><use href="#i-game"/></svg>نبردِ کهکشان<em>PLUS</em></div>
+                <div class="gt" style="--h:190;--z:26"><svg class="ic"><use href="#i-game"/></svg>آجرشکنِ نور</div>
+                <div class="gt" style="--h:330;--z:-14"><svg class="ic"><use href="#i-game"/></svg>برجِ نور</div>
+                <div class="gt" style="--h:240;--z:14"><svg class="ic"><use href="#i-game"/></svg>دونده‌ی نئونی</div>
+                <div class="gt" style="--h:170;--z:36"><svg class="ic"><use href="#i-game"/></svg>برجِ سه‌بعدی</div>
+                <div class="gt" style="--h:280;--z:-6"><svg class="ic"><use href="#i-game"/></svg>توپِ آسمانی</div>
+                <div class="gt" style="--h:20;--z:22"><svg class="ic"><use href="#i-game"/></svg>طوفانِ شهاب</div>
+                <div class="gt tier" style="--h:40;--z:20"><svg class="ic"><use href="#i-game"/></svg>۲۰۴۸ سووی<em>START</em></div>
+                <div class="gt tier" style="--h:200;--z:-8"><svg class="ic"><use href="#i-game"/></svg>پرواز در حلقه‌ها<em>START</em></div>
+                <div class="gt tier" style="--h:130;--z:32"><svg class="ic"><use href="#i-game"/></svg>مارِ ۳بعدی<em>START</em></div>
+                <div class="gt tier" style="--h:15;--z:0"><svg class="ic"><use href="#i-game"/></svg>شهاب‌شکن<em>START</em></div>
+                <div class="gt tier" style="--h:185;--z:26"><svg class="ic"><use href="#i-game"/></svg>تونلِ الماس<em>START</em></div>
+                <div class="gt tier" style="--h:265;--z:-14"><svg class="ic"><use href="#i-game"/></svg>دوی مکعبی<em>START</em></div>
+                <div class="gt tier" style="--h:320;--z:14"><svg class="ic"><use href="#i-game"/></svg>مسابقه‌ی نئونی<em>PLUS</em></div>
+                <div class="gt tier" style="--h:280;--z:36"><svg class="ic"><use href="#i-game"/></svg>نبردِ کهکشان<em>PLUS</em></div>
+                <div class="gt tier" style="--h:0;--z:-6"><svg class="ic"><use href="#i-game"/></svg>مسابقه‌ی توربو<em>PLUS</em></div>
+                <div class="gt tier" style="--h:230;--z:22"><svg class="ic"><use href="#i-game"/></svg>هزارتوی تاریک<em>PLUS</em></div>
+                <div class="gt tier" style="--h:295;--z:20"><svg class="ic"><use href="#i-game"/></svg>کهکشانِ ۳بعدی<em>PLUS</em></div>
+                <div class="gt tier" style="--h:350;--z:-8"><svg class="ic"><use href="#i-game"/></svg>نبرد با تایتان<em>PLUS</em></div>
+                <div class="gt tier" style="--h:220;--z:32"><svg class="ic"><use href="#i-game"/></svg>نبردِ ستاره‌ای<em>PLUS</em></div>
               </div>
             </div>
           </div>
@@ -730,7 +744,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <!-- ================= آمار ================= -->
 <section class="stats" aria-label="Suvreno در یک نگاه">
   <div class="wrap stats-grid">
-    <div class="stat reveal"><b data-count="10">۱۰</b><span>بازی در بازی‌خونه</span></div>
+    <div class="stat reveal"><b data-count="23">۲۳</b><span>بازی در بازی‌خونه</span></div>
     <div class="stat reveal"><b data-count="5">۵</b><span>پلن: رایگان، Start، Plus، Plus Moon، Pro</span></div>
     <div class="stat reveal"><b data-count="300">۳۰۰</b><span>اعتبار رایگان هر روز</span></div>
     <div class="stat reveal"><b data-count="0">۰</b><span>رمز عبور؛ با گوگل یا کد ایمیل</span></div>
@@ -757,7 +771,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
       <article class="card tilt reveal"><svg class="ic"><use href="#i-phone"/></svg><h3>کنترل گوشی (اپ اندروید)</h3><p>با یک جمله زنگ بزن، پیامک بفرست، آلارم و تایمر بگذار، چراغ‌قوه و صدا را کنترل کن؛ پس از دادن اجازه‌ها.</p></article>
       <article class="card tilt reveal"><svg class="ic"><use href="#i-users"/></svg><h3>مجلس مشورت</h3><p>برای یک دوراهی، چند شخصیت با هم بحث می‌کنند و یک جمع‌بندی با اولین قدم می‌گیری.</p></article>
       <article class="card tilt reveal"><svg class="ic"><use href="#i-help"/></svg><h3>پشتیبانی و تیکت</h3><p>مشکل یا پیشنهادت را از داخل برنامه تیکت کن؛ پاسخ ما همان‌جا و به ایمیلت می‌رسد.</p></article>
-      <article class="card tilt reveal"><svg class="ic"><use href="#i-game"/></svg><h3>بازی‌خونه</h3><p>۱۰ بازی اختصاصی با شخصیت «سووی»، مخصوص لحظه‌های استراحت.</p></article>
+      <article class="card tilt reveal"><svg class="ic"><use href="#i-game"/></svg><h3>بازی‌خونه</h3><p>۲۳ بازی اختصاصی با شخصیت «سووی»، مخصوص لحظه‌های استراحت.</p></article>
     </div>
   </div>
 </section>
@@ -896,7 +910,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
       <div class="qa reveal"><button type="button" aria-expanded="false"><span>استفاده از Suvreno رایگان است؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>بله، پلن رایگان بدون محدودیت زمانی وجود دارد و سهمیه‌ی روزانه دارد. برای سهمیه‌ی بیشتر می‌توانی Start، Plus، Plus Moon یا Pro بگیری؛ جزئیات در بخش <a href="#pricing">تعرفه‌ها</a>.</p></div></div>
       <div class="qa reveal"><button type="button" aria-expanded="false"><span>بدون ورود هم می‌شود استفاده کرد؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>بله، به‌عنوان مهمان می‌توانی گفتگو کنی (روزی ۱۰ پیام). ساخت و ویرایش تصویر، ارسال عکس و فایل و بازی‌خونه نیاز به ورود دارند و کاربر واردشده هر روز ۳۰۰ اعتبار رایگان دارد (حدود ۳۰ پیام معمولی).</p></div></div>
       <div class="qa reveal"><button type="button" aria-expanded="false"><span>چطور وارد شوم؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>با «ادامه با گوگل» یا با کد ۶رقمی که به ایمیلت می‌آید. Suvreno رمز عبور ندارد.</p></div></div>
-      <div class="qa reveal"><button type="button" aria-expanded="false"><span>بازی‌خونه چطور کار می‌کند؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>داخل Suvreno وارد بازی‌خونه می‌شوی و بین ۱۰ بازی انتخاب می‌کنی. ۷ بازی برای همه‌ی کاربران واردشده، ۱ بازی با Start و ۲ بازی با Plus، Plus Moon یا Pro باز است.</p></div></div>
+      <div class="qa reveal"><button type="button" aria-expanded="false"><span>بازی‌خونه چطور کار می‌کند؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>داخل Suvreno وارد بازی‌خونه می‌شوی و بین ۲۳ بازی انتخاب می‌کنی. ۱۰ بازی برای همه‌ی کاربران واردشده، ۶ بازی با Start و ۷ بازی با Plus، Plus Moon یا Pro باز است.</p></div></div>
       <div class="qa reveal"><button type="button" aria-expanded="false"><span>اپ اندروید و ویندوز دارد؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>بله، می‌توانی اپ اندروید و نسخه‌ی ویندوز را رایگان از <a href="download.html">صفحه‌ی دانلود</a> بگیری. اگر ویندوز هنگام اجرا پیام «Windows protected your PC» نشان داد، یعنی برنامه را هنوز نمی‌شناسد؛ مراحل نصب در <a href="install-help.html#windows">راهنمای نصب ویندوز</a> آمده است.</p></div></div>
       <div class="qa reveal"><button type="button" aria-expanded="false"><span>اشتراک خودکار تمدید می‌شود؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>نه، اشتراک‌ها خودکار تمدید نمی‌شوند. شرایط لغو و بازگشت وجه در <a href="refund.html">صفحه‌ی بازگشت وجه</a> آمده است.</p></div></div>
       <div class="qa reveal"><button type="button" aria-expanded="false"><span>پرداخت چطور انجام می‌شود؟</span><svg class="ic"><use href="#i-chev"/></svg></button><div class="ans"><p>در وب‌سایت و اپ نسخه‌ی عادی، پرداخت کارت‌به‌کارت است و اشتراک پس از تأیید واقعی واریز (معمولاً ظرف چند ساعت) فعال می‌شود؛ در نسخه‌ی مایکت و کافه‌بازارِ اپ، پرداخت از درگاه درون‌برنامه‌ای همان فروشگاه انجام می‌شود. جزئیات در <a href="pricing.html">تعرفه‌ها</a>.</p></div></div>
